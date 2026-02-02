@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html>
+<head>
+     <title>Grocery Shopping</title>
+     <style>
+	body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            width: 80%;
+            margin: auto;
+            overflow: hidden;
+        }
+        header {
+            background: #50b3a2;
+            color: #fff;
+            padding-top: 30px;
+            min-height: 70px;
+            border-bottom: #ccc 1px solid;
+        }
+        header h1 {
+            text-align: center;
+            text-transform: uppercase;
+            margin: 0;
+        }
+        .product-list h2, .cart h2, .recommended-list h2 {
+            text-align: center;
+            color: #333;
+        }
+        .product-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+        }
+        .product {
+            flex: 1 1 calc(25% - 20px);
+            box-sizing: border-box;
+            text-align: center;
+            background: #fff;
+            padding: 20px;
+            margin: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .product img {
+            width: 200px;
+            height: 200px;
+            border-radius: 5px;
+        }
+        .product h3 {
+            color: #50b3a2;
+        }
+        .product p {
+            color: #333;
+        }
+        .product button {
+            background: #50b3a2;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+        .product button:hover {
+            background: #3e8e7e;
+        }
+        .product:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        .cart {
+            background: #fff;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+        #cart-items {
+            list-style-type: none;
+            padding: 0;
+        }
+        #cart-items li {
+            padding: 10px 0;
+            border-bottom: 1px solid #ddd;
+        }
+        #total-price {
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+	<header>
+            <h1>Grocery Shopping</h1>
+	</header>  
+	<main>
+            <div class="product-list">
+		 <!-- Recommended Groceries Section -->
+            <div class="recommended-list" id="recommended-list" style="display:none;">
+                <h2>Recommended Groceries for CKD Patients</h2>
+                <div class="product-grid">
+                    <div class="product" data-name="Fish" data-price="5.0">
+                        <img src="https://ichef.bbci.co.uk/images/ic/480xn/p091595d.jpg.webp" alt="Fish">
+                        <h3>Fish</h3>
+                        <p>Price: $5.00</p>
+                        <button onclick="addToCart('Fish', 5.0)">Add to Cart</button>
+                    </div>
+		     <div class = "product" data-name= "Cauliflower" data-price="2.5">
+			<img src = "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcSjnvP7CrTzBsIfj-3KfMTLGjcJUfyqxV3LTZ6FRstkY0CBqwSN1" alt = "Cauliflower">
+			<h3>Cauliflower </h3>
+			<p>Price: $2.5 </p>
+			<button onclick="addToCart('Cauliflower', 2.5)">Add to Cart </button>
+		     </div>
+                    <div class="product" data-name="Egg" data-price="0.2">
+                        <img src="https://media.istockphoto.com/id/152023785/photo/eggs-backgroung.jpg?s=612x612&w=0&k=20&c=dm1JsfZUTjcqEn7SKcayI0MNhrXk6lbDMQ0AIuHvK84=" alt="Egg">
+                        <h3>Egg</h3>
+                        <p>Price: $0.20</p>
+                        <button onclick="addToCart('Egg', 0.2)">Add to Cart</button>
+                    </div>
+			<div class="product" data-name="Olive Oil" data-price="7.0">
+                        <img src="https://cdn.britannica.com/55/157155-050-D07F5610/Containers-olive-oil.jpg" alt="Olive Oil">
+                        <h3>Olive Oil</h3>
+                        <p>Price: $7.00</p>
+                        <button onclick="addToCart('Olive Oil', 7.0)">Add to Cart</button>
+                    </div>
+                    <div class="product" data-name="Apple" data-price="1.5">
+                        <img src="https://media.istockphoto.com/id/183422512/photo/fresh-red-apples-on-white-background.jpg?s=612x612&w=0&k=20&c=OmfmcQLh3mwp4pFVQn9Sr2U8VCyIgGtV6fuaDmd3Yrk=" alt="Apple">
+                        <h3>Apple</h3>
+                        <p>Price: $1.50</p>
+                        <button onclick="addToCart('Apple', 1.5)">Add to Cart</button>
+                    </div>
+                        <div class="product" data-name="Orange" data-price="1.2">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Orange-Fruit-Pieces.jpg/2560px-Orange-Fruit-Pieces.jpg" alt="Orange">
+                        <h3>Orange</h3>
+                        <p>Price: $1.20</p>
+                        <button onclick="addToCart('Orange', 1.2)">Add to Cart</button>
+                    </div>
+                <div>
+		<h2> <center> Products </center> </h2>
+                <div class="product-grid">
+                                       <div class="product" data-name="Banana" data-price="1.0">
+                        <img src="https://www.shutterstock.com/image-photo/bunch-bananas-isolated-on-white-600nw-1722111529.jpg" alt="Banana">
+                        <h3>Banana</h3>
+                        <p>Price: $1.00</p>
+                        <button onclick="addToCart('Banana', 1.0)">Add to Cart</button>
+                    </div>
+                    <div class="product" data-name="Blueberries" data-price="3.0">
+                        <img src="https://d2jx2rerrg6sh3.cloudfront.net/images/Article_Images/ImageForArticle_22726_16560822540037952.jpg" alt="Blueberries">
+                        <h3>Blueberries</h3>
+                        <p>Price: $3.00</p>
+                        <button onclick="addToCart('Blueberries', 3.0)">Add to Cart</button>
+                    </div>
+                    <div class="product" data-name="Beans" data-price="2.5">
+                        <img src="https://fastandfresh.in/cdn/shop/products/greenbeans_800x.jpg?v=1655522065" alt="Beans">
+                        <h3>Beans</h3>
+                        <p>Price: $2.50</p>
+                        <button onclick="addToCart('Beans', 2.5)">Add to Cart</button>
+                    </div>
+                    <div class="product" data-name="Onion" data-price="0.8">
+                        <img src="https://blog-images-1.pharmeasy.in/blog/production/wp-content/uploads/2021/05/20204137/shutterstock_1284082165-1.jpg" alt="Onion">
+                        <h3>Onion</h3>
+                        <p>Price: $0.80</p>
+                        <button onclick="addToCart('Onion', 0.8)">Add to Cart</button>
+                    </div>
+                    <div class="product" data-name="Radish" data-price="1.0">
+                        <img src="https://media.gettyimages.com/id/1313283015/photo/daikon-radish-mooli-raphanus-sativus-var-longipinnatus.jpg?s=612x612&w=gi&k=20&c=UuMVEPpzRE_mDwd7erBc0zPhCm84BMkNsu8x54SmIZA=" alt="Radish">
+                        <h3>Radish</h3>
+                        <p>Price: $1.00</p>
+                        <button onclick="addToCart('Radish', 1.0)">Add to Cart</button>
+                    </div>
+                    <div class="product" data-name="Carrot" data-price="1.0">
+                        <img src="https://blog-images-1.pharmeasy.in/blog/production/wp-content/uploads/2021/04/23175719/shutterstock_440493100-1.jpg" alt="Carrot">
+                        <h3>Carrot</h3>
+                        <p>Price: $1.00</p>
+                        <button onclick="addToCart('Carrot', 1.0)">Add to Cart</button>
+                    </div>
+                    <div class="product" data-name="Pumpkin" data-price="3.0">
+                        <img src="https://static.libertyprim.com/files/familles/citrouille-large.jpg?1569271834" alt="Pumpkin">
+                        <h3>Pumpkin</h3>
+                        <p>Price: $3.00</p>
+                        <button onclick="addToCart('Pumpkin', 3.0)">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+           </div>
+             <div class="cart">
+                <h2>Shopping Cart</h2>
+                <ul id="cart-items"></ul>
+                <p>Total Price: $<span id="total-price">0.00</span></p>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+    <script>
+        function addToCart(name, price) {
+            var cartItems = document.getElementById('cart-items');
+            var totalPrice = document.getElementById('total-price');
+            var newItem = document.createElement('li');
+            newItem.textContent = name + ' - $' + price.toFixed(2);
+            cartItems.appendChild(newItem);
+            var currentTotal = parseFloat(totalPrice.textContent);
+            totalPrice.textContent = (currentTotal + price).toFixed(2);
+        }
+        function showRecommendedGroceries(prediction) {
+            if (prediction[0] === 1) {
+                document.getElementById('recommended-list').style.display = 'block';
+            }
+        }
+        var prediction = [1]; 
+        showRecommendedGroceries(prediction);
+    </script>
+</body>
+</html>
